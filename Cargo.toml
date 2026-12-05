@@ -1,0 +1,29 @@
+[workspace]
+resolver = "3"
+members = ["crates/shelf-core", "crates/shelf-plugins", "crates/shelf-cli", "crates/shelf-gui"]
+# The GUI pulls in a GPU stack; plain `cargo build`/`cargo test` cover the headless crates.
+default-members = ["crates/shelf-core", "crates/shelf-plugins", "crates/shelf-cli"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+license = "GPL-3.0-only"
+
+[workspace.dependencies]
+shelf-core = { path = "crates/shelf-core" }
+shelf-plugins = { path = "crates/shelf-plugins" }
+rune = { git = "https://github.com/anomalyco/rune", rev = "0aa42b774902e805e58e28fd271782c110689f20" }
+rune-kit = { git = "https://github.com/anomalyco/rune", rev = "0aa42b774902e805e58e28fd271782c110689f20" }
+
+# Rune patches these crates; Cargo does not inherit [patch] from a git dependency, so the app
+# repeats Rune's list at the same rev (see Rune's root Cargo.toml when bumping).
+[patch.crates-io]
+wgpu-hal = { git = "https://github.com/anomalyco/rune", rev = "0aa42b774902e805e58e28fd271782c110689f20" }
+naga = { git = "https://github.com/anomalyco/rune", rev = "0aa42b774902e805e58e28fd271782c110689f20" }
+winit = { git = "https://github.com/anomalyco/rune", rev = "0aa42b774902e805e58e28fd271782c110689f20" }
+sctk-adwaita = { git = "https://github.com/anomalyco/rune", rev = "0aa42b774902e805e58e28fd271782c110689f20" }
+parley_engine = { git = "https://github.com/anomalyco/rune", rev = "0aa42b774902e805e58e28fd271782c110689f20" }
+accesskit_windows = { git = "https://github.com/anomalyco/rune", rev = "0aa42b774902e805e58e28fd271782c110689f20" }
+accesskit_atspi_common = { git = "https://github.com/anomalyco/rune", rev = "0aa42b774902e805e58e28fd271782c110689f20" }
+accesskit_unix = { git = "https://github.com/anomalyco/rune", rev = "0aa42b774902e805e58e28fd271782c110689f20" }
+accesskit_macos = { git = "https://github.com/anomalyco/rune", rev = "0aa42b774902e805e58e28fd271782c110689f20" }

@@ -63,3 +63,6 @@
 /bypy/b
 /bypy/virtual-machines.conf
 *.egg-info
+
+# Rust workspace
+/target

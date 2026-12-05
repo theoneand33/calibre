@@ -1,0 +1,19 @@
+[package]
+name = "shelf-gui"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "shelf-gui"
+path = "src/main.rs"
+
+[dependencies]
+shelf-core.workspace = true
+shelf-plugins.workspace = true
+rune = { workspace = true, default-features = true, features = ["tooling"] }
+rune-kit = { workspace = true, default-features = true }
+anyhow = "1.0.105"
+
+[dev-dependencies]
+tempfile = "3.27.0"
